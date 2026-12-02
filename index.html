@@ -169,6 +169,89 @@ img{max-width:100%;height:auto}
     display: none !important;
   }
 }
+@media (max-width: 900px) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    min-width: 0 !important;
+    min-height: auto !important;
+  }
+
+  .hero-layout > div:first-child,
+  .hero-layout > div:last-child {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-frame {
+    width: min(520px, calc(100vw - 40px)) !important;
+    max-width: calc(100vw - 40px) !important;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .gallery-frame > div:first-child,
+  .gallery-frame #track {
+    width: 100% !important;
+    height: 100%;
+  }
+
+  .gallery-frame #track > div {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .gallery-frame #track img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center;
+  }
+
+  .gallery-frame [data-act="prev"] {
+    left: 4px !important;
+  }
+
+  .gallery-frame [data-act="next"] {
+    right: 4px !important;
+  }
+
+  footer > div[style*="padding:32px 32px"] {
+    padding: 16px !important;
+    gap: 8px !important;
+  }
+
+  footer > div[style*="padding:32px 32px"] > div[style*="font-size:22px"] {
+    font-size: 18px !important;
+    line-height: 1.15 !important;
+  }
+
+  #subForm {
+    gap: 6px !important;
+  }
+
+  #subForm input,
+  #subForm button {
+    height: 36px !important;
+  }
+
+  span[style*="color:#e8d3a0"] {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 18px !important;
+  }
+
+  span[style*="color:#e8d3a0"] + svg {
+    width: 32px !important;
+  }
+}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -241,7 +324,6 @@ fbq('track','PageView');
   track.style.transform='translateX(-'+slideIndex*100+'%)';
   dots.forEach((dot,index)=>dot.style.background=index===slideIndex?'#c9a45c':'#d5d9d9');
  };
- let redirecting=false;
  document.addEventListener('click',(event)=>{
   const button=event.target.closest('[data-act]');
   if(!button)return;
