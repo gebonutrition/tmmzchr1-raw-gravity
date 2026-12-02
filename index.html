@@ -252,6 +252,22 @@ img{max-width:100%;height:auto}
     width: 32px !important;
   }
 }
+@media (max-width: 600px) {
+  #subForm input[type="email"],
+  #subForm button[type="submit"] {
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    box-sizing: border-box !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  span[style*="color:#e8d3a0"] + svg {
+    width: 64px !important;
+    flex: 0 0 64px !important;
+  }
+}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
